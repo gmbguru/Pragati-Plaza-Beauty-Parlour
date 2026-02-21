@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pragati Plaza Beauty Parlour</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-bg: #FDF8F5;
+      --color-surface: #FFFFFF;
+      --color-text: #4A3728;
+      --color-primary: #C67D5A;
+      --color-secondary: #8B6F5C;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    .scroll-smooth { scroll-behavior: smooth; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background-color: var(--color-bg); color: var(--color-text);">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background-color: rgba(253, 248, 245, 0.95); backdrop-filter: blur(10px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex justify-between items-center py-4">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-lg">✨</span>
+       </div><span id="nav-brand" class="text-lg sm:text-xl font-semibold" style="font-family: 'Playfair Display', serif; color: var(--color-primary);">Pragati Plaza</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">Home</a> <a href="#about" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">About</a> <a href="#services" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">Services</a> <a href="#gallery" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">Gallery</a> <a href="#bridal" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">Bridal</a> <a href="#contact" class="nav-link text-sm font-medium transition-colors hover:opacity-70" style="font-family: 'Poppins', sans-serif;">Contact</a>
+      </div><a href="tel:9555124241" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-medium transition-transform hover:scale-105" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); font-family: 'Poppins', sans-serif;"> <span>📞</span> Call Now </a> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg" style="color: var(--color-primary);" onclick="toggleMobileMenu()">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+     <div id="mobile-menu" class="md:hidden hidden pb-4">
+      <div class="flex flex-col gap-3"><a href="#home" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">Home</a> <a href="#about" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">About</a> <a href="#services" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">Services</a> <a href="#gallery" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">Gallery</a> <a href="#bridal" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">Bridal</a> <a href="#contact" onclick="closeMobileMenu()" class="py-2 px-4 rounded-lg text-sm font-medium" style="font-family: 'Poppins', sans-serif;">Contact</a> <a href="tel:9555124241" class="py-2 px-4 rounded-lg text-white text-sm font-medium text-center" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); font-family: 'Poppins', sans-serif;">📞 Call Now</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="relative min-h-screen flex items-center justify-center pt-20">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepUjeUcgjJhrXXgqqCwuh7slgeE2fVvucZl7e93ae23m5StvDM2Jtuio6cmHS8ecamvzaXXDFLsRMO0YMg1JhH8R3mi8Fm-CsxtVXSf9zdst8ZDbiMo9gMID4L9_wDSefsbAIwXkA=s1360-w1360-h1020-rw" alt="Hero background" class="w-full h-full object-cover" loading="lazy">
+     <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(253, 248, 245, 0.85) 0%, rgba(253, 248, 245, 0.7) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
+     <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6" style="background-color: var(--color-surface); box-shadow: 0 4px 20px rgba(198, 125, 90, 0.15);"><span class="text-xl">✨</span> <span class="text-sm font-medium" style="color: var(--color-primary); font-family: 'Poppins', sans-serif;">Your Trusted Beauty Parlour</span>
+     </div>
+     <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" style="font-family: 'Playfair Display', serif; color: var(--color-text);">Pragati Plaza<br><span style="color: var(--color-primary);">Beauty Parlour</span></h1>
+     <p id="hero-tagline" class="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Your go-to destination for professional beauty, makeup, hair, and skincare services in Kapas Hera, New Delhi</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12"><a href="tel:9555124241" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-white font-semibold text-lg transition-all hover:scale-105 hover:shadow-xl" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); font-family: 'Poppins', sans-serif; box-shadow: 0 10px 30px rgba(198, 125, 90, 0.3);"> <span>📞</span> Call: 9555124241 </a> <a href="https://wa.me/919555124241" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-lg transition-all hover:scale-105 border-2" style="border-color: var(--color-primary); color: var(--color-primary); font-family: 'Poppins', sans-serif; background-color: var(--color-surface);"> <span>💬</span> WhatsApp Us </a>
+     </div>
+     <div class="flex flex-wrap justify-center gap-6 text-sm" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--color-primary);"></span> Walk-ins Welcome
+      </div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--color-primary);"></span> Affordable Pricing
+      </div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: var(--color-primary);"></span> Experienced Staff
+      </div>
+     </div>
+     <div class="mt-12 inline-flex items-start gap-3 px-6 py-4 rounded-2xl text-left max-w-xl" style="background-color: var(--color-surface); box-shadow: 0 4px 30px rgba(0,0,0,0.08);"><span class="text-2xl mt-1">📍</span>
+      <div>
+       <p class="font-semibold mb-1" style="font-family: 'Poppins', sans-serif; color: var(--color-text);">Our Location</p>
+       <p id="hero-address" class="text-sm leading-relaxed" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Pragati, Makeover JB School ke samne, Gali No. 9, Red Light, Kapas Hera, New Delhi – 110097</p>
+      </div>
+     </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"><a href="#about" class="flex flex-col items-center gap-2" style="color: var(--color-secondary);"> <span class="text-sm" style="font-family: 'Poppins', sans-serif;">Scroll Down</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg></a>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 lg:py-28" style="background-color: var(--color-surface);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: var(--color-bg); color: var(--color-primary); font-family: 'Poppins', sans-serif;">About Us</span>
+       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight" style="font-family: 'Playfair Display', serif;">About <span style="color: var(--color-primary);">Pragati Plaza</span> Beauty Parlour</h2>
+       <p class="text-lg leading-relaxed mb-6" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Pragati Plaza Beauty Parlour was started with one simple goal — to provide quality beauty services at honest prices for women in Kapas Hera and nearby areas.</p>
+       <p class="text-lg leading-relaxed mb-8" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Whether you want a quick facial, party makeup, or full bridal makeover, we make sure you leave happy and confident.</p>
+       <div class="grid sm:grid-cols-2 gap-4">
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: var(--color-bg);"><span class="text-2xl">👩‍🎨</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Personal Attention</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: var(--color-bg);"><span class="text-2xl">🧼</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Hygiene &amp; Clean Tools</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: var(--color-bg);"><span class="text-2xl">🌿</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Skin-friendly Products</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: var(--color-bg);"><span class="text-2xl">💎</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Styles That Suit You</span>
+        </div>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="aspect-square rounded-3xl overflow-hidden"><img src="https://lh3.googleusercontent.com/p/AF1QipNPotuImJP8zRnwv6YjsLuE790KLoVdow0WwLJl=s1360-w1360-h1020-rw" alt="Beauty service showcase" loading="lazy" class="w-full h-full object-cover" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       </div>
+       <div class="absolute -bottom-6 -left-6 p-6 rounded-2xl shadow-xl" style="background-color: var(--color-surface);">
+        <div class="flex items-center gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-2xl">⭐</span>
+         </div>
+         <div>
+          <p class="font-bold text-xl" style="font-family: 'Playfair Display', serif;">Trusted by</p>
+          <p class="text-sm" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Kapas Hera Community</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="services" class="py-20 lg:py-28" style="background-color: var(--color-bg);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: var(--color-surface); color: var(--color-primary); font-family: 'Poppins', sans-serif;">Our Services</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Professional <span style="color: var(--color-primary);">Beauty Services</span></h2>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">All services are customizable based on your skin type and budget</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="group p-6 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2" style="background-color: var(--color-surface);">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-3xl">💄</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Makeup Services</h3>
+       <ul class="space-y-3" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Bridal Makeup</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Engagement &amp; Reception</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Party &amp; Function</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Light Daily Makeup</li>
+       </ul>
+      </div>
+      <div class="group p-6 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2" style="background-color: var(--color-surface);">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-3xl">💇‍♀️</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Hair Services</h3>
+       <ul class="space-y-3" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Haircut &amp; Styling</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Hair Spa</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Hair Smoothening</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Coloring &amp; Highlights</li>
+       </ul>
+      </div>
+      <div class="group p-6 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2" style="background-color: var(--color-surface);">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-3xl">✨</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Skin Care</h3>
+       <ul class="space-y-3" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Facial &amp; Cleanup</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Bleach &amp; De-Tan</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Anti-Tan Treatment</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Skin Polishing</li>
+       </ul>
+      </div>
+      <div class="group p-6 rounded-3xl transition-all duration-300 hover:shadow-xl hover:-translate-y-2" style="background-color: var(--color-surface);">
+       <div class="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-3xl">💅</span>
+       </div>
+       <h3 class="text-xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Beauty Services</h3>
+       <ul class="space-y-3" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Waxing</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Threading</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Manicure &amp; Pedicure</li>
+        <li class="flex items-center gap-2"><span style="color: var(--color-primary);">•</span> Eyebrow &amp; Upper Lip</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Why Choose Us -->
+   <section class="py-20 lg:py-28" style="background-color: var(--color-surface);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: var(--color-bg); color: var(--color-primary); font-family: 'Poppins', sans-serif;">Why Choose Us</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Why Customers <span style="color: var(--color-primary);">Love Us</span></h2>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Our regular customers choose us because we listen first, then work</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">👩‍🎨</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Experienced Beauticians</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Skilled and friendly professionals dedicated to your beauty</p>
+      </div>
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">🧼</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Clean Environment</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Hygienic and sanitized tools for every service</p>
+      </div>
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">💰</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Affordable Prices</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Quality services with no hidden charges</p>
+      </div>
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">📍</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Local &amp; Trusted</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Serving Kapas Hera community with trust</p>
+      </div>
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">💬</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Personal Consultation</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">We listen and understand before every service</p>
+      </div>
+      <div class="text-center p-8 rounded-3xl" style="background-color: var(--color-bg);">
+       <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-6" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-4xl">❤️</span>
+       </div>
+       <h3 class="text-xl font-bold mb-3" style="font-family: 'Playfair Display', serif;">Customer First</h3>
+       <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Your satisfaction is our top priority</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Gallery Section -->
+   <section id="gallery" class="py-20 lg:py-28" style="background-color: var(--color-bg);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: var(--color-surface); color: var(--color-primary); font-family: 'Poppins', sans-serif;">Gallery</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Our <span style="color: var(--color-primary);">Work Showcase</span></h2>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Browse through our portfolio of beautiful transformations and services</p>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(0)">
+       <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepUjeUcgjJhrXXgqqCwuh7slgeE2fVvucZl7e93ae23m5StvDM2Jtuio6cmHS8ecamvzaXXDFLsRMO0YMg1JhH8R3mi8Fm-CsxtVXSf9zdst8ZDbiMo9gMID4L9_wDSefsbAIwXkA=s1360-w1360-h1020-rw" alt="Beauty service 1" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(1)">
+       <img src="https://lh3.googleusercontent.com/p/AF1QipNPotuImJP8zRnwv6YjsLuE790KLoVdow0WwLJl=s1360-w1360-h1020-rw" alt="Beauty service 2" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(2)">
+       <img src="https://lh3.googleusercontent.com/p/AF1QipMEVZc74Fz6hDl91kz4omXI8hTE1GNt527lyjKi=s1360-w1360-h1020-rw" alt="Beauty service 3" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(3)">
+       <img src="https://lh3.googleusercontent.com/p/AF1QipMpmmBxU-XsYnWS0ZmPeMhaYglvbsOTf1aEpvq1=s1360-w1360-h1020-rw" alt="Beauty service 4" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(4)">
+       <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwer40PpPTVJfRP89cdaIBoyvumkAIqyrCuZwZZ5YIUC3u4sIXAmDkVLdYlX75ryLor0ScYEwPd_NCtrS_HKh1W5Sdkn32V1kLljmtuFQFlqSvQ1OS0rO3BP6fz7D1AboQ5-8b-pe=s1360-w1360-h1020-rw" alt="Beauty service 5" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(5)">
+       <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqB3jEL15YUYq9ZjGbBGo0WdHoDNC9mNbBYJ4VgRDLk384cjsWRn2u-xwPeHED--46lUT1iIxOFGBsmLX_yYmPMx4wBMMOFS07k6Axn_gsZ2UpEJmAUZo11BUcffRU8KMkrsvkh9Q=s1360-w1360-h1020-rw" alt="Beauty service 6" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(6)">
+       <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepdY1HETaXeYa6hFO_tJqIrM6DPu6IcVOCKAGB3ty7hIOSMsQrnC8VtaIiTQhe5gwTLQ0D0nu-jASFQ9_Ys3_y099iJJoUpVk4-vWZQiG0ZOLVlvu7JGHwBxV6K9jreljQcHSh3=s1360-w1360-h1020-rw" alt="Beauty service 7" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+      <div class="group relative overflow-hidden rounded-3xl aspect-square cursor-pointer h-72 sm:h-80 lg:h-96" onclick="openGallery(7)">
+       <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepiaxZd_piGjHdHdJpxKdgUfVcvDlktcEMTTWBqFeBSCrMRmRDdSJ5SUyc7iFhBEj7nC9dDTLY3jrs4xwfdlFH-SQ-nQO5ahDKRXJhn7Dc-Rfp7-TujoGVg2I0kGyMiTA1UY8EF=s1360-w1360-h1020-rw" alt="Beauty service 8" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+        <span class="text-white text-lg font-semibold" style="font-family: 'Poppins', sans-serif;">View Gallery</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Lightbox Modal -->
+   <div id="lightbox-modal" class="fixed inset-0 bg-black/90 hidden z-50 flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button onclick="previousImage()" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center transition-all text-white text-2xl z-10"> ❮ </button>
+    <div class="max-w-4xl w-full max-h-full flex items-center justify-center">
+     <img id="lightbox-image" src="" alt="Gallery image" loading="lazy" class="max-w-full max-h-full object-contain rounded-lg" onerror="this.alt='Image unavailable';">
+    </div><button onclick="nextImage()" class="absolute right-4 top-1/2 transform -translate-y-1/2 w-12 h-12 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center transition-all text-white text-2xl z-10"> ❯ </button> <button onclick="closeLightbox()" class="absolute top-6 right-6 w-12 h-12 bg-white/20 hover:bg-white/40 rounded-full flex items-center justify-center transition-all text-white text-2xl"> ✕ </button>
+    <div id="image-counter" class="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-white/20 backdrop-blur px-6 py-3 rounded-full text-white font-semibold" style="font-family: 'Poppins', sans-serif;">
+     <span id="current-image">1</span> / <span id="total-images">8</span>
+    </div>
+   </div><!-- Bridal Section -->
+   <section id="bridal" class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="absolute inset-0"><img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweqB3jEL15YUYq9ZjGbBGo0WdHoDNC9mNbBYJ4VgRDLk384cjsWRn2u-xwPeHED--46lUT1iIxOFGBsmLX_yYmPMx4wBMMOFS07k6Axn_gsZ2UpEJmAUZo11BUcffRU8KMkrsvkh9Q=s1360-w1360-h1020-rw" alt="Bridal background" class="w-full h-full object-cover" loading="lazy">
+     <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(198, 125, 90, 0.85) 0%, rgba(139, 111, 92, 0.85) 100%);"></div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: rgba(255,255,255,0.2); font-family: 'Poppins', sans-serif;">Bridal &amp; Party Makeup</span>
+       <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight" style="font-family: 'Playfair Display', serif;">Look Your Best on Your Special Day</h2>
+       <p class="text-lg leading-relaxed mb-8 opacity-90" style="font-family: 'Poppins', sans-serif;">Your special day deserves special care. Our bridal and party makeup services are designed to make you shine with confidence.</p>
+       <div class="grid sm:grid-cols-2 gap-4 mb-8">
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: rgba(255,255,255,0.15);"><span class="text-2xl">⏰</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Long-lasting Makeup</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: rgba(255,255,255,0.15);"><span class="text-2xl">🌸</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Natural &amp; Elegant</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: rgba(255,255,255,0.15);"><span class="text-2xl">👗</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">Outfit Matching</span>
+        </div>
+        <div class="flex items-center gap-3 p-4 rounded-xl" style="background-color: rgba(255,255,255,0.15);"><span class="text-2xl">😊</span> <span class="font-medium" style="font-family: 'Poppins', sans-serif;">All-day Comfort</span>
+        </div>
+       </div><a href="tel:9555124241" class="inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-lg transition-all hover:scale-105" style="background-color: white; color: var(--color-primary); font-family: 'Poppins', sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,0.2);"> <span>📞</span> Book Bridal Consultation </a>
+      </div>
+      <div class="relative">
+       <div class="aspect-square rounded-3xl overflow-hidden"><img src="https://lh3.googleusercontent.com/p/AF1QipMpmmBxU-XsYnWS0ZmPeMhaYglvbsOTf1aEpvq1=s1360-w1360-h1020-rw" alt="Bridal makeup showcase" loading="lazy" class="w-full h-full object-cover" onerror="this.style.background='linear-gradient(135deg, var(--color-primary), var(--color-secondary))'; this.alt='Image unavailable';">
+       </div>
+       <div class="absolute -bottom-6 -right-6 p-6 rounded-2xl shadow-xl" style="background-color: white;">
+        <div class="flex items-center gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-2xl">💍</span>
+         </div>
+         <div>
+          <p class="font-bold text-xl" style="font-family: 'Playfair Display', serif; color: var(--color-text);">Special Events</p>
+          <p class="text-sm" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Weddings &amp; Parties</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 lg:py-28" style="background-color: var(--color-surface);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16"><span class="inline-block px-4 py-2 rounded-full text-sm font-medium mb-6" style="background-color: var(--color-bg); color: var(--color-primary); font-family: 'Poppins', sans-serif;">Contact Us</span>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Visit or Call <span style="color: var(--color-primary);">Pragati Plaza</span></h2>
+      <p class="text-lg max-w-2xl mx-auto" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">We're here to help you look and feel beautiful. Reach out to book your appointment!</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-12">
+      <div class="space-y-6">
+       <div class="p-6 rounded-3xl" style="background-color: var(--color-bg);">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-2xl">📍</span>
+         </div>
+         <div>
+          <h3 class="text-xl font-bold mb-2" style="font-family: 'Playfair Display', serif;">Our Address</h3>
+          <p id="contact-address" class="leading-relaxed" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Pragati, Makeover JB School ke samne,<br>
+           Gali Number 9, Red Light,<br>
+           Kapas Hera, New Delhi – 110097</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 rounded-3xl" style="background-color: var(--color-bg);">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-2xl">📞</span>
+         </div>
+         <div>
+          <h3 class="text-xl font-bold mb-2" style="font-family: 'Playfair Display', serif;">Phone / WhatsApp</h3>
+          <p id="contact-phone" class="text-2xl font-bold" style="font-family: 'Poppins', sans-serif; color: var(--color-primary);">9555124241</p>
+          <p class="mt-1" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Call or WhatsApp to book</p>
+         </div>
+        </div>
+       </div>
+       <div class="p-6 rounded-3xl" style="background-color: var(--color-bg);">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-2xl">⏰</span>
+         </div>
+         <div>
+          <h3 class="text-xl font-bold mb-2" style="font-family: 'Playfair Display', serif;">Working Hours</h3>
+          <p style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">Open all days</p>
+          <p class="text-sm mt-1" style="font-family: 'Poppins', sans-serif; color: var(--color-secondary);">(Call to confirm timings)</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-8 sm:p-10 rounded-3xl" style="background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);">
+       <div class="text-white text-center">
+        <div class="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6" style="background-color: rgba(255,255,255,0.2);"><span class="text-5xl">💝</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Ready to Book?</h3>
+        <p class="text-lg mb-8 opacity-90" style="font-family: 'Poppins', sans-serif;">Call now or WhatsApp us to book your appointment. Walk-ins are also welcome!</p>
+        <div class="space-y-4"><a href="tel:9555124241" class="flex items-center justify-center gap-3 w-full px-8 py-4 rounded-full font-semibold text-lg transition-all hover:scale-105" style="background-color: white; color: var(--color-primary); font-family: 'Poppins', sans-serif;"> <span>📞</span> Call: 9555124241 </a> <a href="https://wa.me/919555124241" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full px-8 py-4 rounded-full font-semibold text-lg transition-all hover:scale-105 border-2 border-white" style="color: white; font-family: 'Poppins', sans-serif;"> <span>💬</span> WhatsApp Us </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12" style="background-color: var(--color-text);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));"><span class="text-white text-lg">✨</span>
+       </div><span id="footer-brand" class="text-xl font-semibold text-white" style="font-family: 'Playfair Display', serif;">Pragati Plaza Beauty Parlour</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6"><a href="#home" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">Home</a> <a href="#about" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">About</a> <a href="#services" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">Services</a> <a href="#gallery" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">Gallery</a> <a href="#bridal" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">Bridal</a> <a href="#contact" class="text-white opacity-70 hover:opacity-100 transition-opacity" style="font-family: 'Poppins', sans-serif;">Contact</a>
+      </div><a href="tel:9555124241" class="flex items-center gap-2 px-4 py-2 rounded-full text-white text-sm font-medium" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); font-family: 'Poppins', sans-serif;"> <span>📞</span> 9555124241 </a>
+     </div>
+     <div class="mt-8 pt-8 border-t border-white/10 text-center">
+      <p class="text-white/50 text-sm" style="font-family: 'Poppins', sans-serif;">© 2024 Pragati Plaza Beauty Parlour. Kapas Hera, New Delhi</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Gallery images
+    const galleryImages = [
+      'https://lh3.googleusercontent.com/gps-cs-s/AHVAwepUjeUcgjJhrXXgqqCwuh7slgeE2fVvucZl7e93ae23m5StvDM2Jtuio6cmHS8ecamvzaXXDFLsRMO0YMg1JhH8R3mi8Fm-CsxtVXSf9zdst8ZDbiMo9gMID4L9_wDSefsbAIwXkA=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/p/AF1QipNPotuImJP8zRnwv6YjsLuE790KLoVdow0WwLJl=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/p/AF1QipMEVZc74Fz6hDl91kz4omXI8hTE1GNt527lyjKi=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/p/AF1QipMpmmBxU-XsYnWS0ZmPeMhaYglvbsOTf1aEpvq1=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/gps-cs-s/AHVAwer40PpPTVJfRP89cdaIBoyvumkAIqyrCuZwZZ5YIUC3u4sIXAmDkVLdYlX75ryLor0ScYEwPd_NCtrS_HKh1W5Sdkn32V1kLljmtuFQFlqSvQ1OS0rO3BP6fz7D1AboQ5-8b-pe=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/gps-cs-s/AHVAweqB3jEL15YUYq9ZjGbBGo0WdHoDNC9mNbBYJ4VgRDLk384cjsWRn2u-xwPeHED--46lUT1iIxOFGBsmLX_yYmPMx4wBMMOFS07k6Axn_gsZ2UpEJmAUZo11BUcffRU8KMkrsvkh9Q=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/gps-cs-s/AHVAwepdY1HETaXeYa6hFO_tJqIrM6DPu6IcVOCKAGB3ty7hIOSMsQrnC8VtaIiTQhe5gwTLQ0D0nu-jASFQ9_Ys3_y099iJJoUpVk4-vWZQiG0ZOLVlvu7JGHwBxV6K9jreljQcHSh3=s1360-w1360-h1020-rw',
+      'https://lh3.googleusercontent.com/gps-cs-s/AHVAwepiaxZd_piGjHdHdJpxKdgUfVcvDlktcEMTTWBqFeBSCrMRmRDdSJ5SUyc7iFhBEj7nC9dDTLY3jrs4xwfdlFH-SQ-nQO5ahDKRXJhn7Dc-Rfp7-TujoGVg2I0kGyMiTA1UY8EF=s1360-w1360-h1020-rw'
+    ];
+
+    let currentImageIndex = 0;
+
+    function openGallery(index) {
+      currentImageIndex = index;
+      const modal = document.getElementById('lightbox-modal');
+      const image = document.getElementById('lightbox-image');
+      image.src = galleryImages[index];
+      image.style.animation = 'fadeIn 0.3s ease-in';
+      document.getElementById('current-image').textContent = index + 1;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target.id !== 'lightbox-modal') return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+      const image = document.getElementById('lightbox-image');
+      image.src = galleryImages[currentImageIndex];
+      document.getElementById('current-image').textContent = currentImageIndex + 1;
+    }
+
+    function previousImage() {
+      currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+      const image = document.getElementById('lightbox-image');
+      image.src = galleryImages[currentImageIndex];
+      document.getElementById('current-image').textContent = currentImageIndex + 1;
+    }
+
+    document.addEventListener('keydown', function(e) {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') previousImage();
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    const defaultConfig = {
+      business_name: 'Pragati Plaza Beauty Parlour',
+      tagline: 'Your go-to destination for professional beauty, makeup, hair, and skincare services in Kapas Hera, New Delhi',
+      phone_number: '9555124241',
+      address: 'Pragati, Makeover JB School ke samne, Gali No. 9, Red Light, Kapas Hera, New Delhi – 110097',
+      background_color: '#FDF8F5',
+      surface_color: '#FFFFFF',
+      text_color: '#4A3728',
+      primary_color: '#C67D5A',
+      secondary_color: '#8B6F5C'
+    };
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.add('hidden');
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    let lastScroll = 0;
+    document.getElementById('app-wrapper').addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      const currentScroll = this.scrollTop;
+      if (currentScroll > 100) {
+        navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+      } else {
+        navbar.style.boxShadow = 'none';
+      }
+      lastScroll = currentScroll;
+    });
+
+    async function onConfigChange(config) {
+      const businessName = config.business_name || defaultConfig.business_name;
+      const tagline = config.tagline || defaultConfig.tagline;
+      const phoneNumber = config.phone_number || defaultConfig.phone_number;
+      const address = config.address || defaultConfig.address;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+
+      document.documentElement.style.setProperty('--color-bg', bgColor);
+      document.documentElement.style.setProperty('--color-surface', surfaceColor);
+      document.documentElement.style.setProperty('--color-text', textColor);
+      document.documentElement.style.setProperty('--color-primary', primaryColor);
+      document.documentElement.style.setProperty('--color-secondary', secondaryColor);
+
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        heroTitle.innerHTML = businessName.replace('Beauty Parlour', '<br><span style="color: var(--color-primary);">Beauty Parlour</span>');
+      }
+
+      const heroTagline = document.getElementById('hero-tagline');
+      if (heroTagline) heroTagline.textContent = tagline;
+
+      const heroAddress = document.getElementById('hero-address');
+      if (heroAddress) heroAddress.textContent = address;
+
+      const contactAddress = document.getElementById('contact-address');
+      if (contactAddress) contactAddress.innerHTML = address.replace(/,/g, ',<br>');
+
+      const contactPhone = document.getElementById('contact-phone');
+      if (contactPhone) contactPhone.textContent = phoneNumber;
+
+      const navBrand = document.getElementById('nav-brand');
+      if (navBrand) navBrand.textContent = businessName.split(' ').slice(0, 2).join(' ');
+
+      const footerBrand = document.getElementById('footer-brand');
+      if (footerBrand) footerBrand.textContent = businessName;
+
+      document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.href = `tel:${phoneNumber}`;
+      });
+
+      document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+        link.href = `https://wa.me/91${phoneNumber}`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['business_name', config.business_name || defaultConfig.business_name],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['phone_number', config.phone_number || defaultConfig.phone_number],
+          ['address', config.address || defaultConfig.address]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d14f4c045dff655',t:'MTc3MTY2MzQwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
